@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Project123</title>
+  <style>
+    body {
+      font-family: 'Courier New', monospace;
+      background: #0b0c10;
+      color: #66fcf1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+    }
+    table {
+      border: 2px solid #45a29e;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+      box-shadow: 0 0 15px #45a29e;
+    }
+    th, td {
+      border: 1px solid #45a29e;
+      padding: 10px 20px;
+      text-align: center;
+    }
+    th {
+      background: #1f2833;
+      color: #66fcf1;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background: #45a29e;
+      color: black;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #66fcf1;
+    }
+    input, select {
+      padding: 5px 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: 1px solid #45a29e;
+      background: #1f2833;
+      color: #66fcf1;
+      font-weight: bold;
+    }
+    #output {
+      margin-top: 20px;
+      font-size: 18px;
+      text-align: center;
+      min-height: 50px;
+      white-space: pre-line;
+    }
+    #progress {
+      width: 0%;
+      height: 15px;
+      background: #66fcf1;
+      margin-top: 10px;
+      border-radius: 5px;
+      transition: width 0.3s;
+    }
+    #progress-container {
+      width: 300px;
+      background: #1f2833;
+      border: 1px solid #45a29e;
+      border-radius: 5px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>🔮 Scientific Prediction Project-by[Anil]</h2>
+
+<div id="userInputDiv">
+  <input type="text" id="username" placeholder="Enter your name">
+  <select id="gender">
+    <option value="">Select Gender</option>
+    <option value="boy">Boy</option>
+    <option value="girl">Girl</option>
+  </select>
+  <button onclick="showOptions()">Next</button>
+</div>
+
+<div id="options" style="display:none;">
+  <table>
+    <tr>
+      <th>Code</th>
+      <th>Prediction Type</th>
+    </tr>
+    <tr><td>1</td><td>Predict Your Tomorrow's Day</td></tr>
+    <tr><td>2</td><td>Predict Your Next Year</td></tr>
+    <tr><td>3</td><td>Future BF/GF</td></tr>
+    <tr><td>4</td><td>Future Kids</td></tr>
+    <tr><td>5</td><td>Future Vehicle</td></tr>
+    <tr><td>6</td><td>Who has crush on you</td></tr>
+  </table>
+
+  <input type="number" id="choice" placeholder="Enter Code (1-6)">
+  <div id="extraInput" style="margin-top:10px;"></div>
+  <button onclick="startPrediction()">Predict</button>
+</div>
+
+<div id="output"></div>
+<div id="progress-container"><div id="progress"></div></div>
+
+<script>
+let username = "";
+let gender = "";
+let userChoice = 0;
+
+function showOptions() {
+  const inputName = document.getElementById("username").value.trim();
+  const selectedGender = document.getElementById("gender").value;
+  if(!inputName || !selectedGender) {
+    alert("Please enter your name and select your gender!");
+    return;
+  }
+  username = inputName;
+  gender = selectedGender;
+
+ 
+
+  document.getElementById("userInputDiv").style.display = "none";
+  document.getElementById("options").style.display = "block";
+}
+
+
+// Fixed loading texts (same every time)
+const loadingTexts = [
+  "Pakhnus Pakhnus...",
+  "Missed call received from aliens...",
+  "Contacting NASA servers...",
+  "Loading top secret database...",
+  "Finalizing prediction..."
+];
+
+function typeWriter(text, element, callback) {
+  let i = 0;
+  element.innerText = "";
+  function typing() {
+    if (i < text.length) {
+      element.innerText += text.charAt(i);
+      i++;
+      setTimeout(typing, 50);
+    } else if (callback) {
+      setTimeout(callback, 500);
+    }
+  }
+  typing();
+}
+
+function predictions(choice, extra) {
+  switch(choice) {
+    case 1: { // Next day
+      const days = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+      const idx = days.findIndex(d => d.toLowerCase() === extra.toLowerCase());
+      if(idx === -1) return "❌ Invalid day entered!";
+      return `✅ ${username}, your next day after ${days[idx]} will be ${days[(idx+1)%7]}!`;
+    }
+    case 2: { // Next year
+      const year = parseInt(extra);
+      if(isNaN(year)) return "❌ Invalid year entered!";
+      return `✅ ${username}, your next year after ${year} will be ${year+1}! 🎉`;
+    }
+    case 3: { // BF/GF based on gender
+      if(gender === "boy") return `✅ ${username}, Babu padhna jau raja banna sakxau... 😉`;
+      else return `✅ ${username}, Nani padhna Jau.... 😉`;
+    }
+    case 4: return `✅ ${username}, you will have 2 kids (1 naughty, 1 genius) 👶👧`;
+    case 5: return `✅ ${username}, your future vehicle: Cycleee🚀`;
+	 case 6:{ //
+      if(username=== "Sulav" || username==="sulav") return `✅ ${username},Samridhi Upreti has crush on you😉`;
+      else if(username==="Angel" || username==="angel" || username==="Angel Thapaliya") 
+	  return `✅ ${username}, Nagendra has crush on you.... 😉`;
+	  else return `✅ ${username},Timro vagya ma khot xaa!!`;
+    }
+    default: return "❌ Invalid option!";
+  }
+}
+
+function startPrediction() {
+  const choiceInput = document.getElementById("choice").value;
+  userChoice = parseInt(choiceInput);
+  const extraDiv = document.getElementById("extraInput");
+  const output = document.getElementById("output");
+  const progress = document.getElementById("progress");
+  extraDiv.innerHTML = "";
+  output.innerText = "";
+  progress.style.width = "0%";
+
+  if (![1,2,3,4,5,6].includes(userChoice)) {
+    output.innerText = "Invalid option. Please select between 1-6.";
+    return;
+  }
+
+  if(userChoice === 1) {
+    extraDiv.innerHTML = '<input type="text" id="extra" placeholder="Enter your present day">';
+  } else if(userChoice === 2) {
+    extraDiv.innerHTML = '<input type="number" id="extra" placeholder="Enter your current year">';
+  }
+
+  if(userChoice === 3 || userChoice >=4) {
+    runPrediction(); // no extra input needed
+  }
+}
+
+function runPrediction() {
+  const extraInput = document.getElementById("extra") ? document.getElementById("extra").value.trim() : "";
+  document.getElementById("extraInput").innerHTML = "";
+
+  const output = document.getElementById("output");
+  const progress = document.getElementById("progress");
+
+  let i = 0;
+  function showLoading() {
+    if(i < loadingTexts.length) {
+      typeWriter(loadingTexts[i], output, () => {
+        progress.style.width = ((i+1)/loadingTexts.length)*100 + "%";
+        i++;
+        setTimeout(showLoading, 800);
+      });
+    } else {
+      setTimeout(() => {
+        output.innerText = predictions(userChoice, extraInput);
+        progress.style.width = "100%";
+      }, 500);
+    }
+  }
+
+  showLoading();
+}
+
+
+
+
+</script>
+
+</body>
+</html>
